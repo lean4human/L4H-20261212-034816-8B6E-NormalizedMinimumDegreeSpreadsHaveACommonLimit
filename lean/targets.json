@@ -24,6 +24,30 @@
           "value": "本题考察逐次加入的新顶点须沿已有团连接这一约束，是否会影响每个顶点的最小度数跨度的极限。"
         }
       },
+      "review": {
+        "boundary_cases": "The target includes first admissible graph order, positive degeneracy as small as one, and a width of zero. For each fixed degeneracy all orders below the paper’s admissible range form a finite initial segment of each sequence.",
+        "correspondence": {
+          "conclusion": "For every allowed parameter pair, both minimum spreads divided by graph order converge as real sequences to a common real value which may depend on that pair.",
+          "correspondence": "Finite vertex labels model graphs of a specified order. The spread counts both window endpoints, and natural infima give the attained minima. Convergence at the natural-number infinity filter agrees with convergence on the paper’s eventual order range.",
+          "definitions": "Equation One gives the maximum count in a closed degree window. Section One defines edge-maximal degeneracy and its minimum. Lemma Five gives the saturated ordering. Section Two, subsection two gives the clique attachment rule and the tree minimum.",
+          "hypotheses": "Graphs are finite, simple and undirected. The degeneracy parameter is a positive integer, the spread width is a nonnegative integer, and the paper considers graph orders at least one more than the degeneracy parameter.",
+          "reviewer": "site-review-dPMMLoCfUJ0SL7ejNGhEBlZmHp7wCKvMD0q_ypYPTjY",
+          "scope": "The frozen target is the affirmative proposition of Problem Thirty-Five. The following paragraph asks the separate question of a uniform additive bound at finite orders.",
+          "source_statement": "Problem Thirty-Five in Section Six of the first arXiv version by Caro and Zarb asks whether the two normalized limits agree for every parameter pair. Theorem Seventeen and Proposition Thirty-Four give the two existence results."
+        },
+        "dependencies": "The frozen definitions import Mathlib. Their correspondence uses Equation One, Lemma Five and the tree construction in subsection two of Section Two. The solution citation imports the fixed Trureturing module.",
+        "domains": "The target uses natural numbers for graph order, degeneracy, width and degree counts, finite simple graphs on labeled vertices, and real numbers for the quotients and their common limit.",
+        "evidence": {
+          "audit_sha256": "3f18efff08076c63ccfd444dc88e23f26451714e14b69f8a1baa90b2d9f65d5f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8e44c568ce7239677d02d8390c831d626ce37fdf2b123b91f2d537a1685a03a8"
+        },
+        "nonvacuity": "At each admissible order a complete seed graph on as many vertices as the degeneracy parameter can be extended by repeatedly attaching a vertex along the seed clique. This gives a tree in the paper’s class and an edge-maximal degenerate graph.",
+        "preparer": "site-publication-29a912569e4db724dab8ecb21f60b6718d300b60",
+        "reviewer": "site-review-dPMMLoCfUJ0SL7ejNGhEBlZmHp7wCKvMD0q_ypYPTjY",
+        "source_sha256": "a41ae72c3fa6ec7cb807acce4219833062b9a879a4c1c50905eb95c0c9f50b66",
+        "target_digest": "92372e70d767125f4bd31646eff1e7061a1aa2f216394b5775b06dc796fe69cf"
+      },
       "source": {
         "authors": [
           "Yair Caro",
@@ -35,7 +59,7 @@
         "revision": "29a912569e4db724dab8ecb21f60b6718d300b60",
         "sha256": "a41ae72c3fa6ec7cb807acce4219833062b9a879a4c1c50905eb95c0c9f50b66"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "92372e70d767125f4bd31646eff1e7061a1aa2f216394b5775b06dc796fe69cf"
     }
   }

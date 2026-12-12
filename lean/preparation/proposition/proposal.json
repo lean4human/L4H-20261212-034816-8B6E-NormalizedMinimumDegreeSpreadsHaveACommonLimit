@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every pair of integers $d\\ge 1$ and $k\\ge 0$, is there a real number $c$ such that both real-valued sequences\n$$\n\\frac{\\operatorname{MT}(n,d,k)}{n}\n\\qquad\\text{and}\\qquad\n\\frac{\\operatorname{MD}(n,d,k)}{n}\n$$\nconverge to $c$ as the integer $n\\ge d+1$ tends to infinity?",
+      "id": "parameters",
+      "lean_fragment": "∀ d k : ℕ, 0 < d → ∃ c : ℝ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All graphs are finite, simple, and undirected. The $k$-spread of a graph $G$ is the maximum, over integers $a\\ge 0$, of the number of vertices whose degrees lie in the closed interval $[a,a+k]$.",
+      "id": "degree-spread",
+      "lean_fragment": "noncomputable def caroZarb35DegreeSpread {n : ℕ} (G : SimpleGraph (Fin n)) (k : ℕ) : ℕ :=\n  (Finset.range (Fintype.card (Fin n) + 1)).sup fun a =>\n    (Finset.univ.filter fun v => a ≤ G.degree v ∧ G.degree v ≤ a + k).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A graph is $d$-degenerate if every nonempty subgraph has a vertex whose degree in that subgraph is at most $d$. A $d$-degenerate graph is edge-maximal if adding any missing edge on the same vertex set destroys $d$-degeneracy.",
+      "id": "maximal-degeneracy",
+      "lean_fragment": "noncomputable def caroZarb35BackNeighbors {n : ℕ} (G : SimpleGraph (Fin n))\n    (order : Fin n ≃ Fin n) (i : Fin n) : Finset (Fin n) :=\n  Finset.univ.filter fun v => G.Adj (order i) v ∧ order.symm v < i\n\nabbrev caroZarb35SaturatedOrder {n : ℕ} (G : SimpleGraph (Fin n))\n    (d : ℕ) (order : Fin n ≃ Fin n) : Prop :=\n  ∀ i : Fin n, (caroZarb35BackNeighbors G order i).card = min d i.val",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A $d$-tree starts at the complete graph $K_d$. Each new vertex is joined to exactly the vertices of an existing $d$-clique.",
+      "id": "tree-construction",
+      "lean_fragment": "abbrev caroZarb35IsDTree {n : ℕ} (G : SimpleGraph (Fin n)) (d : ℕ) : Prop :=\n  d ≤ n ∧ ∃ order : Fin n ≃ Fin n, caroZarb35SaturatedOrder G d order ∧\n    ∀ i : Fin n, d ≤ i.val →\n      G.IsClique (caroZarb35BackNeighbors G order i : Set (Fin n))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $n\\ge d+1$, let $\\operatorname{MT}(n,d,k)$ be the minimum $k$-spread over $n$-vertex $d$-trees and let $\\operatorname{MD}(n,d,k)$ be the minimum over $n$-vertex edge-maximal $d$-degenerate graphs.",
+      "id": "md-minimum",
+      "lean_fragment": "noncomputable def caroZarb35MD (n d k : ℕ) : ℕ :=\n  sInf {s | ∃ G : SimpleGraph (Fin n),\n    (∃ order : Fin n ≃ Fin n, caroZarb35SaturatedOrder G d order) ∧\n      caroZarb35DegreeSpread G k = s}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $n\\ge d+1$, let $\\operatorname{MT}(n,d,k)$ be the minimum $k$-spread over $n$-vertex $d$-trees and let $\\operatorname{MD}(n,d,k)$ be the minimum over $n$-vertex edge-maximal $d$-degenerate graphs.",
+      "id": "mt-minimum",
+      "lean_fragment": "noncomputable def caroZarb35MT (n d k : ℕ) : ℕ :=\n  sInf {s | ∃ G : SimpleGraph (Fin n), caroZarb35IsDTree G d ∧ caroZarb35DegreeSpread G k = s}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every pair of integers $d\\ge 1$ and $k\\ge 0$, is there a real number $c$ such that both real-valued sequences\n$$\n\\frac{\\operatorname{MT}(n,d,k)}{n}\n\\qquad\\text{and}\\qquad\n\\frac{\\operatorname{MD}(n,d,k)}{n}\n$$\nconverge to $c$ as the integer $n\\ge d+1$ tends to infinity?",
+      "id": "common-limit",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ d k : ℕ, 0 < d → ∃ c : ℝ,\n    Tendsto (fun n : ℕ => (caroZarb35MT n d k : ℝ) / (n : ℝ)) atTop (𝓝 c) ∧\n    Tendsto (fun n : ℕ => (caroZarb35MD n d k : ℝ) / (n : ℝ)) atTop (𝓝 c)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-29a912569e4db724dab8ecb21f60b6718d300b60",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses the two graph classes and their minimum degree spreads, then asks for one real limit shared by the two normalized sequences for each permitted choice of parameters.",
+      "credit": "Yair Caro and Christina Zarb posed Problem Thirty-Five, established existence of the two limits separately, and proved their equality in several parameter ranges. Trureturing established their equality for the full parameter range in Lean.",
+      "motivation": "The question asks whether requiring each new vertex to attach to an existing clique changes the limiting minimum degree spread per vertex.",
+      "statement": "For every pair of integers $d\\ge 1$ and $k\\ge 0$, is there a real number $c$ such that both real-valued sequences\n$$\n\\frac{\\operatorname{MT}(n,d,k)}{n}\n\\qquad\\text{and}\\qquad\n\\frac{\\operatorname{MD}(n,d,k)}{n}\n$$\nconverge to $c$ as the integer $n\\ge d+1$ tends to infinity?",
+      "title": "Caro–Zarb Problem 35 on the common limit of normalized minimum degree spreads"
+    },
+    "zh": {
+      "contribution": "冻结命题刻画两类图及其最小度数跨度，并要求每组允许的参数所对应的两个归一化序列共享一个实数极限。",
+      "credit": "Yair Caro 与 Christina Zarb 提出第三十五题，分别证明两个极限存在，并证明它们在若干参数范围内相等。Trureturing 给出了覆盖原题全部参数的 Lean 证明。",
+      "motivation": "本题考察逐次加入的新顶点须连接到已有团这一约束，是否会改变最小度数跨度按顶点数归一化后的极限。",
+      "statement": "对每一对整数 $d\\ge 1$ 和 $k\\ge 0$，是否存在实数 $c$，使得当整数 $n\\ge d+1$ 趋于无穷时，下面两个实数序列都收敛到 $c$？\n$$\n\\frac{\\operatorname{MT}(n,d,k)}{n}\n\\qquad\\text{和}\\qquad\n\\frac{\\operatorname{MD}(n,d,k)}{n}\n$$",
+      "title": "Caro–Zarb 第 35 题：归一化最小度数跨度的共同极限"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-034816-8B6E-NormalizedMinimumDegreeSpreadsHaveACommonLimit",
+  "review_scope": {
+    "boundary_cases": "The target includes first admissible graph order, positive degeneracy as small as one, and a width of zero. For each fixed degeneracy all orders below the paper’s admissible range form a finite initial segment of each sequence.",
+    "correspondence": {
+      "conclusion": "For every allowed parameter pair, both minimum spreads divided by graph order converge as real sequences to a common real value which may depend on that pair.",
+      "correspondence": "Finite vertex labels model graphs of a specified order. The spread counts both window endpoints, and natural infima give the attained minima. Convergence at the natural-number infinity filter agrees with convergence on the paper’s eventual order range.",
+      "definitions": "Equation One gives the maximum count in a closed degree window. Section One defines edge-maximal degeneracy and its minimum. Lemma Five gives the saturated ordering. Section Two, subsection two gives the clique attachment rule and the tree minimum.",
+      "hypotheses": "Graphs are finite, simple and undirected. The degeneracy parameter is a positive integer, the spread width is a nonnegative integer, and the paper considers graph orders at least one more than the degeneracy parameter.",
+      "reviewer": "site-review-dPMMLoCfUJ0SL7ejNGhEBlZmHp7wCKvMD0q_ypYPTjY",
+      "scope": "The frozen target is the affirmative proposition of Problem Thirty-Five. The following paragraph asks the separate question of a uniform additive bound at finite orders.",
+      "source_statement": "Problem Thirty-Five in Section Six of the first arXiv version by Caro and Zarb asks whether the two normalized limits agree for every parameter pair. Theorem Seventeen and Proposition Thirty-Four give the two existence results."
+    },
+    "dependencies": "The frozen definitions import Mathlib. Their correspondence uses Equation One, Lemma Five and the tree construction in subsection two of Section Two. The solution citation imports the fixed Trureturing module.",
+    "domains": "The target uses natural numbers for graph order, degeneracy, width and degree counts, finite simple graphs on labeled vertices, and real numbers for the quotients and their common limit.",
+    "nonvacuity": "At each admissible order a complete seed graph on as many vertices as the degeneracy parameter can be extended by repeatedly attaching a vertex along the seed clique. This gives a tree in the paper’s class and an edge-maximal degenerate graph.",
+    "preparer": "site-publication-29a912569e4db724dab8ecb21f60b6718d300b60",
+    "reviewer": "site-review-dPMMLoCfUJ0SL7ejNGhEBlZmHp7wCKvMD0q_ypYPTjY",
+    "source_sha256": "a41ae72c3fa6ec7cb807acce4219833062b9a879a4c1c50905eb95c0c9f50b66",
+    "target_digest": "92372e70d767125f4bd31646eff1e7061a1aa2f216394b5775b06dc796fe69cf"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yair Caro",
+      "Christina Zarb"
+    ],
+    "locator": "Section Six, Problem Thirty-Five",
+    "path": "README.md",
+    "prior_credit": "Yair Caro and Christina Zarb posed the question, established the two limits separately, and proved equality in several parameter ranges. Trureturing supplied the Lean proof that the limits agree for every parameter pair in the question.",
+    "revision": "29a912569e4db724dab8ecb21f60b6718d300b60",
+    "sha256": "a41ae72c3fa6ec7cb807acce4219833062b9a879a4c1c50905eb95c0c9f50b66"
+  },
+  "source_digest": "a41ae72c3fa6ec7cb807acce4219833062b9a879a4c1c50905eb95c0c9f50b66",
+  "sources": {
+    "README.md": {
+      "sha256": "a41ae72c3fa6ec7cb807acce4219833062b9a879a4c1c50905eb95c0c9f50b66"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Filter\nopen scoped Classical Topology\n\nnoncomputable def caroZarb35BackNeighbors {n : ℕ} (G : SimpleGraph (Fin n))\n    (order : Fin n ≃ Fin n) (i : Fin n) : Finset (Fin n) :=\n  Finset.univ.filter fun v => G.Adj (order i) v ∧ order.symm v < i\n\nabbrev caroZarb35SaturatedOrder {n : ℕ} (G : SimpleGraph (Fin n))\n    (d : ℕ) (order : Fin n ≃ Fin n) : Prop :=\n  ∀ i : Fin n, (caroZarb35BackNeighbors G order i).card = min d i.val\n\nabbrev caroZarb35IsDTree {n : ℕ} (G : SimpleGraph (Fin n)) (d : ℕ) : Prop :=\n  d ≤ n ∧ ∃ order : Fin n ≃ Fin n, caroZarb35SaturatedOrder G d order ∧\n    ∀ i : Fin n, d ≤ i.val →\n      G.IsClique (caroZarb35BackNeighbors G order i : Set (Fin n))\n\nnoncomputable def caroZarb35DegreeSpread {n : ℕ} (G : SimpleGraph (Fin n)) (k : ℕ) : ℕ :=\n  (Finset.range (Fintype.card (Fin n) + 1)).sup fun a =>\n    (Finset.univ.filter fun v => a ≤ G.degree v ∧ G.degree v ≤ a + k).card\n\n/-- The saturated-order characterization of edge-maximal degeneracy is Lemma 5 in the paper. -/\nnoncomputable def caroZarb35MD (n d k : ℕ) : ℕ :=\n  sInf {s | ∃ G : SimpleGraph (Fin n),\n    (∃ order : Fin n ≃ Fin n, caroZarb35SaturatedOrder G d order) ∧\n      caroZarb35DegreeSpread G k = s}\n\nnoncomputable def caroZarb35MT (n d k : ℕ) : ℕ :=\n  sInf {s | ∃ G : SimpleGraph (Fin n), caroZarb35IsDTree G d ∧ caroZarb35DegreeSpread G k = s}\n\n/-- With fixed d, the paper's orders n ≥ d + 1 form a cofinal tail of ℕ. -/\ndef wishpool_target_prop : Prop :=\n  ∀ d k : ℕ, 0 < d → ∃ c : ℝ,\n    Tendsto (fun n : ℕ => (caroZarb35MT n d k : ℝ) / (n : ℝ)) atTop (𝓝 c) ∧\n    Tendsto (fun n : ℕ => (caroZarb35MD n d k : ℝ) / (n : ℝ)) atTop (𝓝 c)\n",
+    "state": "preparing",
+    "target_digest": "92372e70d767125f4bd31646eff1e7061a1aa2f216394b5775b06dc796fe69cf"
+  },
+  "target_id": "proposition"
+}
