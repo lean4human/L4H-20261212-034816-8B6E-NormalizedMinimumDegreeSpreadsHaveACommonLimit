@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-034816-8B6E-NormalizedMinimumDegreeSpreadsHaveACommonLimit",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every pair of integers $d\\ge 1$ and $k\\ge 0$, is there a real number $c$ such that both real-valued sequences\n$$\n\\frac{\\operatorname{MT}(n,d,k)}{n}\n\\qquad\\text{and}\\qquad\n\\frac{\\operatorname{MD}(n,d,k)}{n}\n$$\nconverge to $c$ as the integer $n\\ge d+1$ tends to infinity?",
+          "title": "Caro–Zarb Problem 35 on the common limit of normalized minimum degree spreads",
+          "value": "The question asks whether requiring each new vertex to attach along a clique changes the asymptotic minimum degree spread per vertex."
+        },
+        "zh": {
+          "statement": "对每一对整数 $d\\ge 1$ 和 $k\\ge 0$，是否存在实数 $c$，使得当整数 $n\\ge d+1$ 趋于无穷时，下面两个实数序列都收敛到 $c$？\n$$\n\\frac{\\operatorname{MT}(n,d,k)}{n}\n\\qquad\\text{和}\\qquad\n\\frac{\\operatorname{MD}(n,d,k)}{n}\n$$",
+          "title": "Caro–Zarb 第 35 题：归一化最小度数跨度的共同极限",
+          "value": "本题考察逐次加入的新顶点须沿已有团连接这一约束，是否会影响每个顶点的最小度数跨度的极限。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Yair Caro",
+          "Christina Zarb"
+        ],
+        "locator": "Section Six, Problem Thirty-Five",
+        "path": "README.md",
+        "prior_credit": "Yair Caro and Christina Zarb posed the question, established the two limits separately, and proved equality in several parameter ranges. Trureturing supplied the Lean proof that the limits agree for every parameter pair in the question.",
+        "revision": "29a912569e4db724dab8ecb21f60b6718d300b60",
+        "sha256": "a41ae72c3fa6ec7cb807acce4219833062b9a879a4c1c50905eb95c0c9f50b66"
+      },
+      "state": "preparing",
+      "target_digest": "92372e70d767125f4bd31646eff1e7061a1aa2f216394b5775b06dc796fe69cf"
+    }
+  }
 }
