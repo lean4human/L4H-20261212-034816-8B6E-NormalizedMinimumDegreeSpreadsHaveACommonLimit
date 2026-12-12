@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Degeneracy one and width zero are both included. For each fixed degeneracy the lower bound on graph order removes only a finite initial segment.",
+      "clause": "parameters",
+      "conclusion": "The real witness is chosen after fixing both parameters, so the value is allowed to depend on the degeneracy and width.",
+      "definitions": "A positive natural number represents an integer of at least one. A natural width represents a nonnegative integer. The graph order is the natural sequence index.",
+      "dependencies": "Section One states the integer ranges, and Section Six supplies the universal parameter question. The target uses natural-number convergence at infinity.",
+      "hypotheses": "The implication explicitly requires positive degeneracy. Nonnegative width is enforced by its type. The lower order bound from Section One holds eventually for each fixed degeneracy.",
+      "nonvacuity": "Each positive degeneracy and nonnegative width has infinitely many admissible graph orders, starting at one more than that degeneracy.",
+      "quantifiers": "The universal quantifiers range over every pair of natural numbers for the degeneracy parameter and spread width, with the positivity condition on the first parameter.",
+      "scope_and_credit": "The parameter ranges are those of the original problem posed by Yair Caro and Christina Zarb. The cited Lean theorem also covers zero degeneracy.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With width zero the window contains one degree value. A window that extends above the maximum degree still counts every vertex whose degree lies in the closed interval.",
+      "clause": "degree-spread",
+      "conclusion": "The supremum over the finite range of starts gives the paper’s maximum. Each larger start gives a count of zero by the degree bound.",
+      "definitions": "A simple graph on the finite vertex type gives a finite simple undirected graph. Both inequalities in the vertex filter include their endpoints, and the cardinality counts vertices even when they share a degree.",
+      "dependencies": "The count is Equation One in Section One. Any finite graph of the given order can be labeled by the corresponding finite type without changing its degrees.",
+      "hypotheses": "The spread uses ordinary degrees in the whole finite graph. A simple graph has no loops, so every vertex degree is strictly less than the number of vertices.",
+      "nonvacuity": "Every admissible order is positive, and a window beginning at the degree of any chosen vertex contains that vertex.",
+      "quantifiers": "For each finite graph and each natural width, maximize the vertex count over all nonnegative integer starts of a degree window.",
+      "scope_and_credit": "The spread definition is credited to the source paper’s presentation of the degree window. This clause supplies the objective common to the two graph classes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first legal order the saturation rule requires every available earlier neighbor throughout the construction and yields a complete graph.",
+      "clause": "maximal-degeneracy",
+      "conclusion": "Lemma Five equates the existence of the saturated order with edge-maximal degeneracy, so the target selects the same class of graphs.",
+      "definitions": "Back neighbors are adjacent vertices at strictly earlier positions. Saturation forces every early vertex to meet all its predecessors and every subsequent vertex to have exactly the prescribed degeneracy number of earlier neighbors.",
+      "dependencies": "Lemma Five, part two, gives both directions of the construction-order characterization and credits the standard characterization to Lick and White.",
+      "hypotheses": "The paper defines degeneracy by degrees within nonempty subgraphs and edge maximality by addition of missing edges on the same vertices. At admissible orders the hypotheses of Lemma Five hold.",
+      "nonvacuity": "A complete initial clique followed by vertices each adjacent to that clique supplies a saturated ordering at every admissible order.",
+      "quantifiers": "The graph must admit one ordering of all vertices in which every position satisfies the prescribed count of earlier neighbors.",
+      "scope_and_credit": "The source paper applies the standard structural lemma to the graph class in its minimum. Problem Thirty-Five is due to Caro and Zarb.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The tree definition allows the seed graph alone at order equal to seed size. The paper’s sequence starts at the next order, which gives a complete graph.",
+      "clause": "tree-construction",
+      "conclusion": "The ordering describes exactly the recursive tree construction in the paper. Each graph arises by adding vertices in order, and any legal construction supplies such an order.",
+      "definitions": "Saturation makes the first vertices a complete graph of size given by the degeneracy parameter. The later graph vertices each have exactly that many earlier neighbors, and the target requires those neighbors to form a clique.",
+      "dependencies": "Section Two, subsection two describes this construction. The final clique test strengthens the saturated order by restricting the sets of earlier neighbors.",
+      "hypotheses": "The target permits at least as many vertices as the seed size, and the first graph order used in the paper is one above that size.",
+      "nonvacuity": "Reusing the original seed clique for every new vertex gives a graph in this class at every admissible order.",
+      "quantifiers": "A graph is admitted if there exists an ordering satisfying saturation and the clique condition at every position after the initial vertices.",
+      "scope_and_credit": "This is the tree class used by Caro and Zarb in their comparison, and the definition introduces neither an extremal assumption nor a further restriction on the graph order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first legal order the complete graph has all degrees equal, so every width admits a window containing all vertices.",
+      "clause": "md-minimum",
+      "conclusion": "An infimum of a nonempty subset of the natural numbers is its attained minimum, giving precisely the maximal-degenerate minimum in the paper.",
+      "definitions": "The set inside the infimum has one value for each admissible graph’s maximum window count. The order criterion for those graphs is the saturated condition from Lemma Five.",
+      "dependencies": "Section One defines the maximal-degenerate minimum. Lemma Five identifies the saturated class, and Equation One supplies its degree-spread objective.",
+      "hypotheses": "For fixed admissible degeneracy and width, the paper takes the minimum at each order in its specified range, where the class is nonempty and every count lies between zero and the vertex count.",
+      "nonvacuity": "Complete-seed clique attachments give a saturated graph at all admissible orders, so the natural infimum on that range is over a nonempty set.",
+      "quantifiers": "At a fixed order, degeneracy and width, the attainable natural counts range over all edge-maximal degenerate graphs of that order.",
+      "scope_and_credit": "Caro and Zarb define this extremum and give its limiting value in Theorem Seventeen. This clause identifies the sequence used in their equality question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first legal order the complete graph again attains the minimum. Lower orders outside the paper’s range have no effect on the limiting question.",
+      "clause": "mt-minimum",
+      "conclusion": "The natural infimum over the nonempty class gives the attained minimum required by the paper for the tree sequence.",
+      "definitions": "The set inside the infimum is the set of maximum window counts on the graphs admitted by the complete seed and subsequent clique attachments.",
+      "dependencies": "Section Two, subsection two defines the tree minimum. The target’s earlier-neighbor criterion and the window count encode the graph class and objective.",
+      "hypotheses": "The order range in the paper ensures that the seed fits and that the class is nonempty. The spread values are natural counts bounded by the graph order.",
+      "nonvacuity": "A tree of every admissible order exists by attaching each new vertex to the same seed clique, so the minimum exists at all such orders.",
+      "quantifiers": "At a fixed order, degeneracy and width, the attainable counts range over all trees with the prescribed clique attachment rule on that vertex set.",
+      "scope_and_credit": "Caro and Zarb define this minimum and prove that its normalized sequence converges in Proposition Thirty-Four. This clause anchors that sequence to their source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The natural index includes zero, where Lean assigns a value to real division by zero. This index and the other orders outside the paper’s range are discarded by the infinity filter.",
+      "clause": "common-limit",
+      "conclusion": "Both sequences converge to one value, expressing the affirmative answer to the equality of limits in Problem Thirty-Five. The paper had already established the separate existences.",
+      "definitions": "The two sequences take the respective minimum spread as a real numerator and the vertex count as a real denominator. Convergence uses the neighborhood filter of the witness.",
+      "dependencies": "Problem Thirty-Five states the equality, Theorem Seventeen and Proposition Thirty-Four establish the separate limits, and the fixed Blueprint theorem identifies the formal proof of the joint result.",
+      "hypotheses": "For fixed parameters all sufficiently large natural orders satisfy the source lower bound and have positive real denominators.",
+      "nonvacuity": "Each normalized sequence is the ratio for an attained minimum on a nonempty graph class at every admissible order. It is a genuine convergence assertion on an unbounded tail.",
+      "quantifiers": "For each positive degeneracy and nonnegative width there exists one real number, and both convergence statements use that same witness.",
+      "scope_and_credit": "Caro and Zarb pose the full parameter question and give some equality cases in Corollary Thirty-Two. Trureturing proves the affirmative answer for all parameter pairs. The finite additive conjecture has its own source paragraph.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8e44c568ce7239677d02d8390c831d626ce37fdf2b123b91f2d537a1685a03a8",
+  "repository": "lean4human/L4H-20261212-034816-8B6E-NormalizedMinimumDegreeSpreadsHaveACommonLimit",
+  "reviewer_operation": "site-review-dPMMLoCfUJ0SL7ejNGhEBlZmHp7wCKvMD0q_ypYPTjY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section One and Equation One of the fixed Caro and Zarb paper provide the graph domain, integer parameter ranges, degree-window formula and maximal-degenerate minimum. Lemma Five and the following subsection on structural results identify the order condition, tree construction and tree minimum. Section Six, Problem Thirty-Five asks for equality of the two limits for every parameter pair. The frozen statement and target provide the common real witness and both convergences on the same eventual range. Theorem Seventeen and Proposition Thirty-Four justify writing joint existence with equality. The following paragraph contains a separate finite additive comparison conjecture.",
+  "source_digest": "a41ae72c3fa6ec7cb807acce4219833062b9a879a4c1c50905eb95c0c9f50b66",
+  "target_id": "proposition"
+}
